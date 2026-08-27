@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금가루 모임 — Gold Dust</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ====== 골드 파티클 캔버스 ====== -->
+  <canvas id="goldCanvas"></canvas>
+
+  <!-- ====== NAV ====== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="logo-glow">✦</span>
+        <span class="logo-text">GOLD DUST</span>
+        <span class="logo-sub">금가루 모임</span>
+      </a>
+      <div class="nav-links">
+        <a href="#affirmation">확언</a>
+        <a href="#todo">오늘의 할 일</a>
+        <a href="#blessing">축복</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        에테르를 금가루라 부르다
+        <span class="eyebrow-line"></span>
+      </p>
+      <h1 class="hero-title">
+        생각을 바꾸면<br>
+        <span class="title-gold">몸이 바뀐다</span>
+      </h1>
+      <p class="hero-desc">
+        우주에 가득한 무한한 부의 에너지, 에테르.<br>
+        우리는 그것을 <strong class="gold-emphasis">금가루</strong>라 부른다.<br>
+        매일 아침, 금가루를 끌어당기는 확언을 써 내려간다.
+      </p>
+      <div class="hero-scroll">
+        <span>아래로</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+    <div class="hero-glow hero-glow--1"></div>
+    <div class="hero-glow hero-glow--2"></div>
+  </header>
+
+  <!-- ====== PHILOSOPHY ====== -->
+  <section class="philosophy">
+    <div class="philosophy-bg"></div>
+    <div class="philosophy-inner">
+      <div class="philosophy-text">
+        <span class="section-num">01</span>
+        <h2 class="section-title">패러다임을 바꾸다</h2>
+        <div class="philosophy-divider"></div>
+        <p class="philosophy-body">
+          인생을 바꾸는 유일한 방법은 <strong class="gold-emphasis">기존의 패러다임을 바꾸는 것</strong>이다.
+          눈에 보이는 현실은 보이지 않는 생각의 그림자다.
+          생각을 바꾸면 몸이 바뀌고, 몸이 바뀌면 삶이 바뀐다.
+        </p>
+        <p class="philosophy-body">
+          우주에는 <strong class="gold-emphasis">에테르</strong>라 불리는 무한한 부의 에너지가 가득하다.
+          금가루처럼 가볍고 반짝이는 이 에너지를 끌어당기는 힘,
+          그것이 바로 <strong class="gold-emphasis">확언</strong>이다.
+        </p>
+      </div>
+      <div class="philosophy-visual">
+        <div class="philosophy-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80"
+            alt="금가루 — 에테르의 빛"
+            class="philosophy-img"
+          >
+          <div class="philosophy-img-overlay"></div>
+          <div class="philosophy-img-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== AFFIRMATION ====== -->
+  <section class="affirmation" id="affirmation">
+    <div class="affirmation-bg"></div>
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">나를 향한 확언</h2>
+      <div class="section-divider"></div>
+      <p class="section-sub">
+        오늘, 나를 향해 가장 강하게 선언할 문장을 써 내려간다.
+      </p>
+    </div>
+
+    <div class="affirmation-grid">
+      <div class="affirmation-input-wrap">
+        <div class="ai-label">
+          <span class="ai-icon">✦</span>
+          오늘의 확언
+        </div>
+        <textarea
+          id="affirmationInput"
+          class="affirmation-input"
+          placeholder="나는 오늘도 금가루를 끌어당긴다. 나는 풍요롭고, 건강하고, 빛난다…"
+          rows="5"
+        ></textarea>
+        <div class="ai-footer">
+          <span class="ai-count" id="affirmationCount">0</span>
+          <button id="affirmationSave" class="btn btn-primary">
+            <span class="btn-icon">✦</span> 확언 저장
+          </button>
+        </div>
+      </div>
+
+      <div class="affirmation-display" id="affirmationDisplay">
+        <div class="ad-image">
+          <img
+            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=500&q=80"
+            alt="빛"
+            class="ad-img"
+          >
+          <div class="ad-img-overlay"></div>
+        </div>
+        <div class="ad-empty">
+          <span class="ad-empty-icon">✦</span>
+          <p>아직 오늘의 확언이 없습니다.<br>위 칸에 쓰고 저장해보세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TO-DO ====== -->
+  <section class="todo" id="todo">
+    <div class="todo-bg"></div>
+    <div class="todo-overlay"></div>
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">오늘의 할 일</h2>
+      <div class="section-divider"></div>
+      <p class="section-sub">
+        금가루를 끌어당기는 하루를 설계한다. 하나씩 체크하며 나아가자.
+      </p>
+    </div>
+
+    <div class="todo-layout">
+      <div class="todo-input-area">
+        <form id="todoForm" class="todo-form">
+          <div class="tf-row">
+            <input
+              type="text"
+              id="todoInput"
+              class="todo-input"
+              placeholder="오늘 꼭 할 일 한 가지…"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-gold">
+              <span class="btn-icon">+</span> 추가
+            </button>
+          </div>
+        </form>
+        <div class="todo-quote">
+          <span class="tq-icon">✦</span>
+          <p>"하루에 한 가지, 나를 바꾸는 작은 행동"</p>
+        </div>
+      </div>
+
+      <ul id="todoList" class="todo-list">
+        <!-- JS로 렌더링 -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====== BLESSING ====== -->
+  <section class="blessing" id="blessing">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">축복의 메시지</h2>
+      <div class="section-divider"></div>
+      <p class="section-sub">
+        내 주변의 가족, 친구, 동료들에게 보내는 축복의 말을 적는다.
+        축복을 보내는 만큼, 금가루는 나에게 돌아온다.
+      </p>
+    </div>
+
+    <div class="blessing-grid">
+      <!-- 가족 -->
+      <div class="blessing-card">
+        <div class="bc-image">
+          <img
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=80"
+            alt="가족"
+            class="bc-img"
+          >
+          <div class="bc-img-overlay"></div>
+        </div>
+        <div class="bc-header">
+          <span class="bc-icon bc-icon--family">🏠</span>
+          <h3 class="bc-title">가족</h3>
+        </div>
+        <textarea
+          class="blessing-input"
+          data-category="family"
+          placeholder="가족에게 보내는 축복의 말…"
+          rows="3"
+        ></textarea>
+        <div class="bc-footer">
+          <span class="bc-count" data-category="family">0</span>
+          <button class="btn btn-outline bless-save" data-category="family">
+            축복 저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 친구 -->
+      <div class="blessing-card">
+        <div class="bc-image">
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80"
+            alt="친구"
+            class="bc-img"
+          >
+          <div class="bc-img-overlay"></div>
+        </div>
+        <div class="bc-header">
+          <span class="bc-icon bc-icon--friend">🤝</span>
+          <h3 class="bc-title">친구</h3>
+        </div>
+        <textarea
+          class="blessing-input"
+          data-category="friend"
+          placeholder="친구에게 보내는 축복의 말…"
+          rows="3"
+        ></textarea>
+        <div class="bc-footer">
+          <span class="bc-count" data-category="friend">0</span>
+          <button class="btn btn-outline bless-save" data-category="friend">
+            축복 저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 동료 -->
+      <div class="blessing-card">
+        <div class="bc-image">
+          <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400&q=80"
+            alt="동료"
+            class="bc-img"
+          >
+          <div class="bc-img-overlay"></div>
+        </div>
+        <div class="bc-header">
+          <span class="bc-icon bc-icon--colleague">💼</span>
+          <h3 class="bc-title">동료</h3>
+        </div>
+        <textarea
+          class="blessing-input"
+          data-category="colleague"
+          placeholder="동료에게 보내는 축복의 말…"
+          rows="3"
+        ></textarea>
+        <div class="bc-footer">
+          <span class="bc-count" data-category="colleague">0</span>
+          <button class="btn btn-outline bless-save" data-category="colleague">
+            축복 저장
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 저장된 축복 표시 -->
+    <div class="blessing-saved" id="blessingSaved">
+      <div class="bs-header">
+        <span class="bs-icon">✦</span>
+        <h3>오늘의 축복</h3>
+      </div>
+      <div class="bs-list" id="blessingList">
+        <div class="bs-empty">아직 저장된 축복이 없습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-glow">✦</span>
+        <span>GOLD DUST · 금가루 모임</span>
+      </div>
+      <p class="footer-tagline">
+        생각을 바꾸면 몸이 바뀌고,<br>몸이 바뀌면 인생이 바뀐다.
+      </p>
+      <p class="footer-copy">
+        © 2026 Gold Dust. 에테르를 금가루라 부르는 사람들의 모임.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
